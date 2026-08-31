@@ -1,3 +1,5 @@
+
+
 ## Kube-eventer4j
 
 
@@ -10,12 +12,12 @@
   &nbsp;&nbsp;&nbsp;&nbsp;该项目主要想法起源于学习Java、Kubernetes两年，想通过实践来进行知识点总结，仅做学习使用。相比Kube-eventer原有实现的9种sink，实现了4种sink，新增了redis sink、minio sink两种客户端。设计上该项目提升了Kubernetes Client版本，支持Kubernetes 1.20.2的资源模型。采用Token连接Kuberetes集群的方法，代替原有的域名连接Apiserver的方法，从而支持多Kubernetes集群Event收集。  
 
 
+
   &nbsp;&nbsp;&nbsp;&nbsp;涉及知识点:
 - Kubernetes基础知识
 - Java多线程
 - Redis Mysql Kafka Minio Java客户端使用
 - 策略模式
-
 
 
 
@@ -35,8 +37,8 @@
 
 
 
-
 1.安装Kube-eventer4j，并配置对应sink，目前可以配置的有Redis、MySQL、Kafka、Minio。
+如使用 MySQL sink，可先执行 `deploy/kube_event4j.sql` 初始化数据库和表。
 当然由于使用Token，不必一定选择Kubernetes集群进行部署。Java启动、Docker启动都是可以的。
 
 
@@ -48,7 +50,6 @@ java -jar eventer4j-0.1.0.jar --source=[your_source_code] --sink=[your_sink_code
 ```shell
 docker run jiangnanshi/kube-eventer4j:0.1.0 --source=[your_source_code] --sink=[your_sink_code]
 ```
-
 
 
 
@@ -95,7 +96,6 @@ spec:
 
 
 
-
 2. 查看各个sink对应的Event输出
 
 
@@ -116,7 +116,6 @@ _*Kafka sink 接受Kubernetes events*_
 <img width=750px src="docs/images/minio.png"/>
 
 _*MInio sink 接受Kubernetes events*_
-
 
 
 
